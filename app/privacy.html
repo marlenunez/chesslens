@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chesslens — Privacy</title>
+  <meta name="theme-color" content="#0b0f16">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/icons/favicon-64.png" sizes="64x64" type="image/png">
+  <style>
+    :root { color-scheme: dark; --card:#131a25; --line:rgba(255,255,255,.09); --text:#f4efe4; --muted:#8f9bae; --gold:#f0b35c; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100dvh; background:linear-gradient(180deg,#0b1018,#070a10); color:var(--text); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    main { max-width:680px; margin:0 auto; padding:28px 20px 48px; }
+    a { color:var(--gold); }
+    h1 { font-size:26px; line-height:1.2; margin:0 0 6px; }
+    h2 { font-size:17px; margin:24px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 22px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:14px 0; }
+    .back { display:inline-flex; align-items:center; gap:6px; margin-bottom:18px; text-decoration:none; font-weight:600; }
+    ul { padding-left:20px; }
+    li { margin:4px 0; }
+    .muted { color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← Back to Chesslens</a>
+  <h1>Privacy</h1>
+  <p class="sub">Chesslens runs entirely on your device.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">What we collect</h2>
+    <p><strong>Nothing.</strong> Chesslens has no accounts, no analytics, no advertising, no tracking, no cookies used for tracking, and no server-side processing of your images or positions.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">How your images are handled</h2>
+    <ul>
+      <li>Chess screenshots you choose, paste, drop, or share to Chesslens are read in your browser using on-device image processing and WebAssembly models.</li>
+      <li>Board recognition, Stockfish analysis, and live evaluation all run locally in your browser/device. Images and positions are never uploaded.</li>
+      <li>When you install Chesslens as a PWA, its code, models, and engine files are cached locally for offline use. Images shared from another app are stored temporarily in the browser cache only long enough for the app to open them and are then deleted.</li>
+      <li>The analysis summary is only shared or copied when you explicitly tap Share or Copy.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Hosting</h2>
+    <p>The static app files are served by a hosting provider (for example Netlify/Cloudflare Pages). Like any web host, that provider may receive standard request metadata (IP address, user agent) when your browser downloads the app. There are no third-party scripts or trackers on the site.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Contact</h2>
+    <p>Questions or issues: <a href="https://github.com/marlenunez/chesslens/issues" rel="noopener">github.com/marlenunez/chesslens/issues</a></p>
+  </div>
+
+  <p class="muted"><a href="/licenses.html">Licences &amp; source</a> · <a href="/">Chesslens</a></p>
+</main>
+</body>
+</html>

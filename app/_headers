@@ -1,0 +1,16 @@
+# Cloudflare Pages / Netlify header rules (publish directory = app/)
+# Stockfish's WASM build needs SharedArrayBuffer, which browsers only expose
+# to cross-origin isolated pages.
+
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-origin
+  X-Content-Type-Options: nosniff
+
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+/index.html
+  Cache-Control: no-cache
