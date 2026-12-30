@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Marleny Nunez
 /* Chesslens service worker: offline shell, runtime caching, Android share target. */
-const VERSION = 'v1.6.0';
+const VERSION = 'v1.6.1';
 const SHELL = `chesslens-shell-${VERSION}`;
 const SHARE = 'chesslens-share';
 
@@ -70,8 +70,14 @@ async function handleNavigate(request) {
   const cache = await caches.open(SHELL);
   try {
     const res = await fetch(request);
-    if (res && res.ok) cache.put('/index.html', res.clone()).catch(() => {});
-    return res;
+    if (res && res.ok) {
+      cache.put('/index.html', res.clone()).catch(() => {});
+      return res;
+    }
+    // A dead host/tunnel can return a 404/5xx page instead of throwing; keep the
+    // installed PWA usable from the offline shell when we have a cached copy.
+    const hit = (await cache.match('/index.html')) || (await cache.match('/'));
+    return hit || res;
   } catch {
     const hit = (await cache.match('/index.html')) || (await cache.match('/'));
     return hit || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });

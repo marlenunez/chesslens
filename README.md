@@ -10,7 +10,7 @@ npm start        # http://127.0.0.1:4173 (no build step, no dependencies)
 
 Open the URL in Chrome. Tap a sample or choose/drop/paste an image. `HOST=0.0.0.0 npm start` exposes it on your LAN for a phone.
 
-The bundled Stockfish WASM build needs `SharedArrayBuffer`, so the server sends `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. Any production host must send these headers too (Netlify and Cloudflare Pages configurations are included: `netlify.toml` and `app/_headers`). Install as a PWA over HTTPS; Android Chrome supports the share target (`POST /share-target`) and offline use after the first load.
+This GitHub repository is the source only — it is not a hosted site. To use Chesslens on a phone, deploy the **`app/`** folder to an HTTPS static host that supports custom headers (Netlify or Cloudflare Pages: configurations are included in `netlify.toml` and `app/_headers`). The bundled Stockfish WASM build needs `SharedArrayBuffer`, so the host must send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`; `tools/serve.mjs` does this locally. Install as a PWA from the deployed HTTPS URL; Android Chrome supports the share target (`POST /share-target`) and offline use after the first load.
 
 ## Licence & source
 
