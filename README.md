@@ -1,5 +1,7 @@
 # Chesslens
 
+**Live app:** <https://chesslens-pwa.netlify.app>
+
 On-device chess position analysis PWA: import a 2-D chess board image (screenshot, diagram, or shared image), verify the recognised position, and get Stockfish 19 analysis for White, Black, or both sides to move. Everything runs locally in the browser — no uploads, accounts, or tracking.
 
 ## Run locally
