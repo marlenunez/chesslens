@@ -16,4 +16,4 @@ The live app above is hosted on Cloudflare Pages. This GitHub repository is sour
 
 ## Licence & source
 
-Chesslens is free software under **AGPL-3.0-or-later** — see [`LICENSE`](LICENSE). Because it bundles the AGPL-licensed `@lichess-org/stockfish-web` wrapper and the GPL-licensed Stockfish engine, the combined app is distributed under AGPL-3.0-or-later with corresponding source at <https://github.com/marlenunez/chesslens>. Third-party notices are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md); the app also exposes `/licenses.html` (source offer + notices) and `/privacy.html` (zero-data policy) from the footer of every screen.
+Chesslens is free software under **AGPL-3.0-or-later** — see [`LICENSE`](LICENSE). Because it bundles the AGPL-licensed `@lichess-org/stockfish-web` wrapper and the GPL-licensed Stockfish engine, the combined app is distributed under AGPL-3.0-or-later with corresponding source at <https://github.com/marlenunez/chesslens>. Third-party notices are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md); the app also exposes `/licenses` (source offer + notices) and `/privacy` (zero-data policy) from the footer of every screen.

@@ -43,7 +43,7 @@ in the app or used to train the shipped models.
 
 ## App licence texts available inside the PWA
 
-The deployed app exposes this information at `/licenses.html`, linked from every
+The deployed app exposes this information at `/licenses`, linked from every
 screen in the footer, with copies of all licence texts under `/licenses/`.
 
 ## Warranty

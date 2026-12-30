@@ -3,7 +3,7 @@
 Chesslens is licensed under **AGPL-3.0-or-later** — see the repository
 [`LICENSE`](../../LICENSE) and [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md).
 The in-app, user-facing version of these notices is served at
-[`/licenses.html`](../licenses.html) (linked from the app footer).
+[`/licenses`](../licenses.html) (linked from the app footer).
 
 Source code for the deployed app: https://github.com/marlenunez/chesslens
 

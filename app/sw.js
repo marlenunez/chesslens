@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Marleny Nunez
 /* Chesslens service worker: offline shell, runtime caching, Android share target. */
-const VERSION = 'v1.6.1';
+const VERSION = 'v1.6.2';
 const SHELL = `chesslens-shell-${VERSION}`;
 const SHARE = 'chesslens-share';
 
 const PIECES = ['wP', 'wN', 'wB', 'wR', 'wQ', 'wK', 'bP', 'bN', 'bB', 'bR', 'bQ', 'bK'].map((p) => `/assets/pieces/cburnett/${p}.svg`);
 const CORE = [
-  '/', '/index.html', '/styles.css', '/manifest.webmanifest', '/licenses.html', '/privacy.html',
+  '/', '/index.html', '/styles.css', '/manifest.webmanifest', '/licenses', '/privacy',
   '/licenses/AGPL-3.0.txt', '/licenses/GPL-3.0.txt', '/licenses/GPL-2.0.txt', '/licenses/MIT-ORT.txt',
   '/licenses/OFL-Inter.txt', '/licenses/OFL-SpaceGrotesk.txt', '/licenses/CC0-1.0.txt',
   '/licenses/CC-BY-4.0.txt', '/licenses/Apache-2.0.txt', '/licenses/MIT-chess-art.txt',
@@ -66,20 +66,34 @@ async function serveShared(request) {
   try { return await fetch(request); } catch { return new Response('Not found', { status: 404 }); }
 }
 
+const LEGACY_HTML = { '/licenses.html': '/licenses', '/privacy.html': '/privacy' };
+const PAGE_PATHS = new Set(['/licenses', '/privacy']);
+
 async function handleNavigate(request) {
+  const url = new URL(request.url);
+  const legacy = LEGACY_HTML[url.pathname];
+  if (legacy) return Response.redirect(new URL(legacy, url.origin).href, 302);
+  const rel = url.pathname;
+  const isPage = PAGE_PATHS.has(rel);
   const cache = await caches.open(SHELL);
+  const fallback = async () => {
+    const direct = await cache.match(rel, { ignoreSearch: true });
+    if (direct) return direct;
+    if (isPage) return null;
+    return (await cache.match('/index.html')) || (await cache.match('/')) || null;
+  };
   try {
     const res = await fetch(request);
     if (res && res.ok) {
-      cache.put('/index.html', res.clone()).catch(() => {});
+      cache.put(isPage ? rel : '/index.html', res.clone()).catch(() => {});
       return res;
     }
     // A dead host/tunnel can return a 404/5xx page instead of throwing; keep the
-    // installed PWA usable from the offline shell when we have a cached copy.
-    const hit = (await cache.match('/index.html')) || (await cache.match('/'));
+    // installed PWA and its licence/privacy pages usable from cache.
+    const hit = await fallback();
     return hit || res;
   } catch {
-    const hit = (await cache.match('/index.html')) || (await cache.match('/'));
+    const hit = await fallback();
     return hit || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
   }
 }

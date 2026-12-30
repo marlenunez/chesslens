@@ -107,6 +107,8 @@ async function handleShare(req, res) {
 async function serveStatic(req, res, pathname) {
   let rel = pathname === '/' ? '/index.html' : pathname;
   try { rel = decodeURIComponent(rel); } catch { return send(res, 400, { 'Content-Type': 'text/plain' }, 'Bad request'); }
+  // Match Cloudflare Pages pretty URLs locally as well.
+  if (rel === '/licenses' || rel === '/privacy') rel += '.html';
   const filePath = path.resolve(ROOT, `.${rel}`);
   if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
     return send(res, 403, { 'Content-Type': 'text/plain' }, 'Forbidden');
